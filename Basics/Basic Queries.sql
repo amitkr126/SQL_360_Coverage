@@ -95,8 +95,38 @@ SELECT
 	DISTINCT country
 FROM customers
 
--- Usage of TOP(Limit) TOP is always used with limit for faster result
+
 SELECT 
-TOP 2
-	country
+	*
 FROM customers
+WHERE country IN ('USA', 'Germany')
+
+SELECT 
+	*
+FROM customers
+WHERE country NOT IN ('USA', 'Germany')
+
+
+-- LIKE operator is used to build search based on pattern of column value
+
+SELECT 
+	*
+FROM customers
+WHERE country LIKE ('G%')
+
+SELECT 
+	*
+FROM customers
+WHERE first_name LIKE ('M%')
+
+SELECT 
+	*
+FROM customers
+WHERE first_name LIKE ('%in')
+
+
+SELECT 
+	*
+FROM customers
+WHERE first_name LIKE ('%r%')
+
